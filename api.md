@@ -127,6 +127,7 @@ Types:
 ```python
 from e_invoice_api.types import (
     Certificate,
+    LookupErrorCode,
     LookupRetrieveResponse,
     LookupRetrieveParticipantsResponse,
 )

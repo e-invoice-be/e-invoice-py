@@ -39,9 +39,9 @@ class MeRetrieveResponse(BaseModel):
     """
 
     company_tax_id: Optional[str] = None
-    """Company tax ID.
+    """Company tax ID (VAT number), including the country prefix.
 
-    For Belgium this is the VAT number. Must include the country prefix
+    Stored in compact form: uppercased with separators removed, e.g. `BE0123456789`.
     """
 
     company_zip: Optional[str] = None
@@ -62,7 +62,11 @@ class MeRetrieveResponse(BaseModel):
     """Plan of the tenant"""
 
     smp_registration: Optional[bool] = None
-    """Whether the tenant is registered on our SMP"""
+    """Legacy field.
+
+    Does not show whether a Peppol ID is published: it is usually `false`, also for
+    a tenant whose Peppol IDs are published.
+    """
 
     smp_registration_date: Optional[datetime] = None
-    """Date when the tenant was registered on SMP"""
+    """Legacy field. Does not show whether or when a Peppol ID was published."""

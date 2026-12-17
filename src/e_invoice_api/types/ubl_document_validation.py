@@ -32,3 +32,7 @@ class UblDocumentValidation(BaseModel):
     issues: List[Issue]
 
     ubl_document: Optional[str] = None
+    """
+    The UBL document as an XML string, returned whenever it could be generated, also
+    when the document is not valid. Only is_valid tells whether it is valid.
+    """
