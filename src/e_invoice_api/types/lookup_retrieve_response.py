@@ -4,6 +4,7 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 from .certificate import Certificate
+from .lookup_error_code import LookupErrorCode
 
 __all__ = [
     "BusinessCard",
@@ -52,6 +53,9 @@ class BusinessCard(BaseModel):
     error: Optional[str] = None
     """Error message if business card lookup failed"""
 
+    error_code: Optional[LookupErrorCode] = FieldInfo(alias="errorCode", default=None)
+    """Stable code of the failure, set whenever `error` is set"""
+
 
 class DNSInfoDNSRecord(BaseModel):
     """DNS record information for a Peppol participant."""
@@ -74,6 +78,9 @@ class DNSInfo(BaseModel):
 
     error: Optional[str] = None
     """Error message if the DNS lookup failed"""
+
+    error_code: Optional[LookupErrorCode] = FieldInfo(alias="errorCode", default=None)
+    """Stable code of the failure, set whenever `error` is set"""
 
     lookup_method: Optional[str] = FieldInfo(alias="lookupMethod", default=None)
     """DNS lookup method used: 'naptr' (new spec) or 'busdox' (legacy)"""
@@ -174,6 +181,9 @@ class ServiceMetadataEndpoint(BaseModel):
     error: Optional[str] = None
     """Error message if endpoint lookup failed"""
 
+    error_code: Optional[LookupErrorCode] = FieldInfo(alias="errorCode", default=None)
+    """Stable code of the failure, set whenever `error` is set"""
+
     processes: Optional[List[ServiceMetadataEndpointProcess]] = None
     """List of processes supported by this endpoint"""
 
@@ -192,6 +202,9 @@ class ServiceMetadata(BaseModel):
 
     error: Optional[str] = None
     """Error message if service metadata lookup failed"""
+
+    error_code: Optional[LookupErrorCode] = FieldInfo(alias="errorCode", default=None)
+    """Stable code of the failure, set whenever `error` is set"""
 
 
 class LookupRetrieveResponse(BaseModel):

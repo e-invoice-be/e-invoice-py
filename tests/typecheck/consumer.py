@@ -16,6 +16,7 @@ import httpx
 import e_invoice_api
 from e_invoice_api import EInvoice, APIResponse, AsyncEInvoice, AsyncAPIResponse, resources
 from e_invoice_api.types import (
+    LookupErrorCode,
     WebhookResponse,
     DocumentResponse,
     DocumentLifecycle,
@@ -103,6 +104,13 @@ def sync_usage() -> None:
     lookup = client.lookup.retrieve(peppol_id="0208:0123456789")
     assert_type(lookup, LookupRetrieveResponse)
     assert_type(lookup.errors, List[str])
+    assert_type(lookup.business_card.error_code, Optional[LookupErrorCode])
+    assert_type(lookup.dns_info.error_code, Optional[LookupErrorCode])
+    assert_type(lookup.service_metadata.error_code, Optional[LookupErrorCode])
+    for endpoint in lookup.service_metadata.endpoints:
+        assert_type(endpoint.error_code, Optional[LookupErrorCode])
+    for certificate in lookup.certificates:
+        assert_type(certificate.error_code, Optional[LookupErrorCode])
 
     page = client.inbox.list(page=1, page_size=20, sort_order="desc")
     assert_type(page, SyncDocumentsNumberPage[DocumentResponse])

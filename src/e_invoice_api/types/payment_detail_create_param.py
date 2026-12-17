@@ -8,7 +8,11 @@ __all__ = ["PaymentDetailCreateParam"]
 
 class PaymentDetailCreateParam(TypedDict, total=False):
     bank_account_number: Optional[str]
-    """Bank account number (for non-IBAN accounts)"""
+    """Bank account number (for non-IBAN accounts).
+
+    With `swift` `SE:BANKGIRO` or `SE:PLUSGIRO`, the bankgiro or plusgiro number,
+    with `iban` left empty; spaces and hyphens are removed.
+    """
 
     iban: Optional[str]
     """International Bank Account Number for payment transfers"""
@@ -20,4 +24,8 @@ class PaymentDetailCreateParam(TypedDict, total=False):
     """
 
     swift: Optional[str]
-    """SWIFT/BIC code of the bank"""
+    """
+    The payment service provider identifier (BT-86): the BIC of the payee's bank, or
+    `SE:BANKGIRO` / `SE:PLUSGIRO` when `bank_account_number` is a Swedish bankgiro
+    or plusgiro number.
+    """

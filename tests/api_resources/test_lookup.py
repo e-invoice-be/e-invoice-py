@@ -76,6 +76,41 @@ LOOKUP_PAYLOAD = {
     "status": "success",
 }
 
+LOOKUP_ERROR_PAYLOAD = {
+    **LOOKUP_PAYLOAD,
+    "businessCard": {
+        "entities": [],
+        "queryTimeMs": 12.5,
+        "status": "error",
+        "error": "Business card lookup failed",
+        "errorCode": "http_error",
+    },
+    "certificates": [{"status": "error", "error": "Invalid certificate", "errorCode": "certificate_error"}],
+    "dnsInfo": {
+        "dnsRecords": [],
+        "smlHostname": "edelivery.tech.ec.europa.eu",
+        "status": "error",
+        "error": "DNS lookup failed",
+        "errorCode": "dns_not_found",
+    },
+    "serviceMetadata": {
+        "endpoints": [
+            {
+                "documentTypes": [],
+                "status": "error",
+                "url": "https://smp.example.com/doc",
+                "error": "Endpoint lookup failed",
+                "errorCode": "timeout",
+            }
+        ],
+        "queryTimeMs": 30.0,
+        "status": "error",
+        "error": "Service metadata lookup failed",
+        "errorCode": "smp_error",
+    },
+    "status": "error",
+}
+
 PARTICIPANTS_PAYLOAD = {
     "query_terms": "acme",
     "search_date": "2026-02-01",
@@ -122,6 +157,21 @@ def _assert_lookup(lookup: LookupRetrieveResponse) -> None:
     assert process.endpoints[0].transport_profile == "peppol-transport-as4-v2_0"
     assert process.endpoints[0].certificate is not None
     assert process.endpoints[0].certificate.status == "success"
+    assert lookup.business_card.error_code is None
+    assert lookup.certificates[0].error_code is None
+    assert lookup.dns_info.error_code is None
+    assert endpoint.error_code is None
+    assert lookup.service_metadata.error_code is None
+
+
+def _assert_lookup_error_codes(lookup: LookupRetrieveResponse) -> None:
+    assert isinstance(lookup, LookupRetrieveResponse)
+    assert lookup.status == "error"
+    assert lookup.business_card.error_code == "http_error"
+    assert lookup.certificates[0].error_code == "certificate_error"
+    assert lookup.dns_info.error_code == "dns_not_found"
+    assert lookup.service_metadata.endpoints[0].error_code == "timeout"
+    assert lookup.service_metadata.error_code == "smp_error"
 
 
 def _assert_participants(result: LookupRetrieveParticipantsResponse) -> None:
@@ -164,6 +214,12 @@ class TestLookup:
         assert request.url.path == "/api/lookup"
         assert dict(request.url.params) == {"peppol_id": PEPPOL_ID}
         _assert_lookup(lookup)
+
+    @pytest.mark.respx(base_url=base_url)
+    def test_retrieve_parses_error_codes(self, respx_mock: MockRouter, client: EInvoice) -> None:
+        respx_mock.get("/api/lookup").mock(return_value=httpx.Response(200, json=LOOKUP_ERROR_PAYLOAD))
+
+        _assert_lookup_error_codes(client.lookup.retrieve(peppol_id=PEPPOL_ID))
 
     @pytest.mark.respx(base_url=base_url)
     def test_raw_response_retrieve(self, respx_mock: MockRouter, client: EInvoice) -> None:
@@ -261,6 +317,12 @@ class TestAsyncLookup:
         assert request.url.path == "/api/lookup"
         assert dict(request.url.params) == {"peppol_id": PEPPOL_ID}
         _assert_lookup(lookup)
+
+    @pytest.mark.respx(base_url=base_url)
+    async def test_retrieve_parses_error_codes(self, respx_mock: MockRouter, async_client: AsyncEInvoice) -> None:
+        respx_mock.get("/api/lookup").mock(return_value=httpx.Response(200, json=LOOKUP_ERROR_PAYLOAD))
+
+        _assert_lookup_error_codes(await async_client.lookup.retrieve(peppol_id=PEPPOL_ID))
 
     @pytest.mark.respx(base_url=base_url)
     async def test_raw_response_retrieve(self, respx_mock: MockRouter, async_client: AsyncEInvoice) -> None:

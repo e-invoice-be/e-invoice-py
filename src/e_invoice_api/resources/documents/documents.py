@@ -264,7 +264,8 @@ class DocumentsResource(SyncAPIResource):
 
           customer_address: The address of the customer/buyer
 
-          customer_address_recipient: The recipient name at the customer address
+          customer_address_recipient: The recipient name at the customer address. Also the customer contact name
+              (BT-56) in the UBL.
 
           customer_company_id: Customer company ID. For Belgium this is the CBE number or their EUID (European
               Unique Identifier) number. In the Netherlands this is the KVK number.
@@ -309,7 +310,7 @@ class DocumentsResource(SyncAPIResource):
           previous_unpaid_balance: The previous unpaid balance from prior invoices, if any. Must be positive and
               rounded to maximum 2 decimals
 
-          purchase_order: The purchase order reference number
+          purchase_order: The purchase order reference number (BT-13)
 
           remittance_address: The address where payment should be sent or remitted to
 
@@ -332,7 +333,7 @@ class DocumentsResource(SyncAPIResource):
 
           shipping_address: The shipping/delivery address
 
-          shipping_address_recipient: The recipient name at the shipping address
+          shipping_address_recipient: The name of the deliver-to party (BT-70)
 
           state: The current state of the document: DRAFT, TRANSIT, FAILED, SENT, or RECEIVED
 
@@ -357,15 +358,17 @@ class DocumentsResource(SyncAPIResource):
           total_tax_in_tax_currency: The total VAT amount in the VAT accounting currency tax_currency (BT-111). Does
               not add to invoice_total. Requires tax_currency. Rounded to maximum 2 decimals
 
-          vatex: VATEX code list for VAT exemption reasons
+          vatex: VAT exemption reason code (BT-121), from the VATEX code list. An exemption
+              reason (vatex or vatex_note) is required for tax_code E, AE, K, G and O, and not
+              allowed for S, Z, L and M
 
-              Agency: CEF Identifier: vatex
-
-          vatex_note: Textual explanation for VAT exemption
+          vatex_note: VAT exemption reason text (BT-120). An exemption reason (vatex or vatex_note) is
+              required for tax_code E, AE, K, G and O, and not allowed for S, Z, L and M
 
           vendor_address: The address of the vendor/seller
 
-          vendor_address_recipient: The recipient name at the vendor address
+          vendor_address_recipient: The recipient name at the vendor address. Also the vendor contact name (BT-41)
+              in the UBL, required when vendor and customer are both in Germany (DE-R-005).
 
           vendor_company_id: Vendor company ID. For Belgium this is the CBE number or their EUID (European
               Unique Identifier) number. In the Netherlands this is the KVK number.
@@ -959,7 +962,8 @@ class AsyncDocumentsResource(AsyncAPIResource):
 
           customer_address: The address of the customer/buyer
 
-          customer_address_recipient: The recipient name at the customer address
+          customer_address_recipient: The recipient name at the customer address. Also the customer contact name
+              (BT-56) in the UBL.
 
           customer_company_id: Customer company ID. For Belgium this is the CBE number or their EUID (European
               Unique Identifier) number. In the Netherlands this is the KVK number.
@@ -1004,7 +1008,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
           previous_unpaid_balance: The previous unpaid balance from prior invoices, if any. Must be positive and
               rounded to maximum 2 decimals
 
-          purchase_order: The purchase order reference number
+          purchase_order: The purchase order reference number (BT-13)
 
           remittance_address: The address where payment should be sent or remitted to
 
@@ -1027,7 +1031,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
 
           shipping_address: The shipping/delivery address
 
-          shipping_address_recipient: The recipient name at the shipping address
+          shipping_address_recipient: The name of the deliver-to party (BT-70)
 
           state: The current state of the document: DRAFT, TRANSIT, FAILED, SENT, or RECEIVED
 
@@ -1052,15 +1056,17 @@ class AsyncDocumentsResource(AsyncAPIResource):
           total_tax_in_tax_currency: The total VAT amount in the VAT accounting currency tax_currency (BT-111). Does
               not add to invoice_total. Requires tax_currency. Rounded to maximum 2 decimals
 
-          vatex: VATEX code list for VAT exemption reasons
+          vatex: VAT exemption reason code (BT-121), from the VATEX code list. An exemption
+              reason (vatex or vatex_note) is required for tax_code E, AE, K, G and O, and not
+              allowed for S, Z, L and M
 
-              Agency: CEF Identifier: vatex
-
-          vatex_note: Textual explanation for VAT exemption
+          vatex_note: VAT exemption reason text (BT-120). An exemption reason (vatex or vatex_note) is
+              required for tax_code E, AE, K, G and O, and not allowed for S, Z, L and M
 
           vendor_address: The address of the vendor/seller
 
-          vendor_address_recipient: The recipient name at the vendor address
+          vendor_address_recipient: The recipient name at the vendor address. Also the vendor contact name (BT-41)
+              in the UBL, required when vendor and customer are both in Germany (DE-R-005).
 
           vendor_company_id: Vendor company ID. For Belgium this is the CBE number or their EUID (European
               Unique Identifier) number. In the Netherlands this is the KVK number.
