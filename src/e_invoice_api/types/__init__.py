@@ -12,6 +12,7 @@ from .document_response import DocumentResponse as DocumentResponse
 from .document_timeline import DocumentTimeline as DocumentTimeline
 from .draft_list_params import DraftListParams as DraftListParams
 from .inbox_list_params import InboxListParams as InboxListParams
+from .lookup_error_code import LookupErrorCode as LookupErrorCode
 from .document_direction import DocumentDirection as DocumentDirection
 from .document_lifecycle import DocumentLifecycle as DocumentLifecycle
 from .conversion_pdf_task import ConversionPdfTask as ConversionPdfTask

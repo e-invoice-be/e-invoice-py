@@ -301,7 +301,7 @@ class Item(BaseModel):
     amount: Optional[str] = None
     """
     The invoice line net amount (BT-131), exclusive of VAT, inclusive of line level
-    allowances and charges. Calculated as: ((unit_price / price_base_quantity) \\**
+    allowances and charges. Calculated as: ((unit_price / price_base_quantity) *
     quantity) - allowances + charges. Must be rounded to maximum 2 decimals. Can be
     negative for credit notes or corrections.
     """
@@ -312,7 +312,13 @@ class Item(BaseModel):
     date: Optional[datetime.date] = None
 
     description: Optional[str] = None
-    """The description of the line item."""
+    """The description of the line item (BT-154).
+
+    Doubles as the item name when `name` is omitted, so a posted line item needs a
+    `name` or a `description`. On a received document it holds the item description,
+    or the item name (BT-153) when the document has no item description; CII
+    documents with both combine them as `name: description`.
+    """
 
     item_attributes: Optional[List[ItemItemAttribute]] = None
     """Item-level attributes (BG-32) from cac:AdditionalItemProperty."""
@@ -366,7 +372,11 @@ class Item(BaseModel):
 
 class PaymentDetail(BaseModel):
     bank_account_number: Optional[str] = None
-    """Bank account number (for non-IBAN accounts)"""
+    """Bank account number (for non-IBAN accounts).
+
+    With `swift` `SE:BANKGIRO` or `SE:PLUSGIRO`, the bankgiro or plusgiro number,
+    with `iban` left empty; spaces and hyphens are removed.
+    """
 
     iban: Optional[str] = None
     """International Bank Account Number for payment transfers"""
@@ -378,7 +388,11 @@ class PaymentDetail(BaseModel):
     """
 
     swift: Optional[str] = None
-    """SWIFT/BIC code of the bank"""
+    """
+    The payment service provider identifier (BT-86): the BIC of the payee's bank, or
+    `SE:BANKGIRO` / `SE:PLUSGIRO` when `bank_account_number` is a Swedish bankgiro
+    or plusgiro number.
+    """
 
 
 class TaxDetail(BaseModel):
@@ -422,7 +436,10 @@ class DocumentResponse(BaseModel):
     """The address of the customer/buyer"""
 
     customer_address_recipient: Optional[str] = None
-    """The recipient name at the customer address"""
+    """The recipient name at the customer address.
+
+    Also the customer contact name (BT-56) in the UBL.
+    """
 
     customer_company_id: Optional[str] = None
     """Customer company ID.
@@ -493,7 +510,7 @@ class DocumentResponse(BaseModel):
     """
 
     purchase_order: Optional[str] = None
-    """The purchase order reference number"""
+    """The purchase order reference number (BT-13)"""
 
     remittance_address: Optional[str] = None
     """The address where payment should be sent or remitted to"""
@@ -528,7 +545,7 @@ class DocumentResponse(BaseModel):
     """The shipping/delivery address"""
 
     shipping_address_recipient: Optional[str] = None
-    """The recipient name at the shipping address"""
+    """The name of the deliver-to party (BT-70)"""
 
     state: Optional[DocumentState] = None
     """The current state of the document: DRAFT, TRANSIT, FAILED, SENT, or RECEIVED"""
@@ -668,19 +685,28 @@ class DocumentResponse(BaseModel):
             "VATEX-FR-CNWVAT",
         ]
     ] = None
-    """VATEX code list for VAT exemption reasons
+    """VAT exemption reason code (BT-121), from the VATEX code list.
 
-    Agency: CEF Identifier: vatex
+    An exemption reason (vatex or vatex_note) is required for tax_code E, AE, K, G
+    and O, and not allowed for S, Z, L and M
     """
 
     vatex_note: Optional[str] = None
-    """Textual explanation for VAT exemption"""
+    """VAT exemption reason text (BT-120).
+
+    An exemption reason (vatex or vatex_note) is required for tax_code E, AE, K, G
+    and O, and not allowed for S, Z, L and M
+    """
 
     vendor_address: Optional[str] = None
     """The address of the vendor/seller"""
 
     vendor_address_recipient: Optional[str] = None
-    """The recipient name at the vendor address"""
+    """The recipient name at the vendor address.
+
+    Also the vendor contact name (BT-41) in the UBL, required when vendor and
+    customer are both in Germany (DE-R-005).
+    """
 
     vendor_company_id: Optional[str] = None
     """Vendor company ID.
