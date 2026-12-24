@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.42.0](https://github.com/e-invoice-be/e-invoice-py/compare/v1.41.0...v1.42.0) (2026-12-24)
+
+
+### Features
+
+* **api:** add error codes to the Peppol ID lookup response ([#100](https://github.com/e-invoice-be/e-invoice-py/issues/100)) ([e655e60](https://github.com/e-invoice-be/e-invoice-py/commit/e655e601390ad8264432999be19d8d0663ac2284))
+
 ## [1.41.0](https://github.com/e-invoice-be/e-invoice-py/compare/v1.40.0...v1.41.0) (2026-11-19)
 
 
